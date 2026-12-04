@@ -48,7 +48,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.6" />
+    <PackageReference Include="Avalonia" Version="12.2.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -56,12 +56,8 @@
     <InternalsVisibleTo Include="BlackSharp.UI.Avalonia.TreeDataGrid.Tests" />
   </ItemGroup>
 
-  <Target Name="ValidateTreeDataGridVersion"
-          BeforeTargets="PrepareForBuild;Pack"
-          Condition="'$(IsPackable)' == 'true'">
-    <Error Condition="!Exists('$(TreeDataGridVersionFile)')"
-           Text="The TreeDataGrid version file '$(TreeDataGridVersionFile)' does not exist." />
-    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(TreeDataGridVersion)', '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'))"
-           Text="The TreeDataGrid version '$(TreeDataGridVersion)' in '$(TreeDataGridVersionFile)' is not a valid semantic version." />
+  <Target Name="ValidateTreeDataGridVersion" BeforeTargets="PrepareForBuild;Pack" Condition="'$(IsPackable)' == 'true'">
+    <Error Condition="!Exists('$(TreeDataGridVersionFile)')" Text="The TreeDataGrid version file '$(TreeDataGridVersionFile)' does not exist." />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(TreeDataGridVersion)', '^\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$'))" Text="The TreeDataGrid version '$(TreeDataGridVersion)' in '$(TreeDataGridVersionFile)' is not a valid semantic version." />
   </Target>
 </Project>
